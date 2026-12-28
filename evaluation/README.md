@@ -1,6 +1,6 @@
 # WebTestBench 기반 자동 평가 도구
 
-연구원들이 동일한 방식으로 DOOR 실험을 교차검증할 수 있도록 WebTestBench의 공개 평가 개념을 적용한 로컬 CLI다. Python 3.10 이상 표준 라이브러리만 사용하며 설치할 외부 패키지, 서버, API 키가 없다.
+허가된 DOOR 학생 기능의 실험을 교차검증하기 위한 로컬 CLI다. Python 3.10 이상 표준 라이브러리를 사용한다.
 
 - **자동:** 공통 CSV 형식·ID 연결 검증, 같은 요구사항 안의 조건 대응 후보 추천, 표본 추출, 정량 지표 계산, 모델별 결과 CSV 취합
 - **사람 확인:** 독립 Gold 기준 작성, 후보 의미 대응 확정, 기법과 기대결과 유효성, 실제 실행 증거 및 결함 여부, AI 보고서 충실도
@@ -25,7 +25,7 @@ flowchart TD
 ## 1. 입력 준비
 
 - 실험 폴더: [공통 결과보고서 양식](../docs/experiments/template.md)의 `test-conditions.csv`, `test-cases.csv`, `test-results.csv`, `report.md`, `run-info.md`.
-- Gold: [독립 Gold 작성 가이드](reference/README.md)를 먼저 확인하고 [reference/gold-summary.csv](reference/gold-summary.csv)의 빈 헤더를 복사해 **모델 결과를 보기 전에** 사람이 독립적으로 작성한다. 같은 기법의 Gemini·로컬 실험에 동일 파일을 사용한다. 확인된 기준 조건만 입력한다. 실행이 허용되는 조건은 `execution_allowed=yes`, 그 외는 `no` 또는 `unknown`. 독립적으로 실제 판정이 확인된 경우에만 `human_verdict=PASS/FAIL`, 미확인 시 `UNKNOWN`. PASS/FAIL에는 `verification_basis`가 필요하다.
+- Gold: [독립 Gold 작성 가이드](reference/README.md)를 먼저 확인하고 [reference/gold-summary.csv](reference/gold-summary.csv)의 빈 헤더를 복사해 **모델 결과를 보기 전에** 사람이 독립적으로 작성한다. 같은 기법의 Gemini·로컬 실험에 동일 파일을 사용한다. 확정된 학생 요구사항 ID에 연결된 확인된 기준 조건만 입력한다. 범위 밖 기능과 미확인 후보는 제외한다. 실행이 허용되는 조건은 `execution_allowed=yes`, 그 외는 `no` 또는 `unknown`. 독립적으로 실제 판정이 확인된 경우에만 `human_verdict=PASS/FAIL`, 미확인 시 `UNKNOWN`. PASS/FAIL에는 `verification_basis`가 필요하다.
 - Gold 원본과 실제 검증 자료는 로컬 `private/` 등 승인된 경로에 보관한다. 공개 저장소에는 평가 기준 답안, 인증정보, 원본 실행 로그, 민감한 결함 세부내용을 올리지 않는다.
 - 각 실행에는 고유 실험 ID 및 기법 ID가 필요하다.
 

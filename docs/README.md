@@ -1,30 +1,25 @@
 # 공통 실험 자료
 
-이 문서는 DOOR 사례 연구에 참여하는 연구원 모두의 시작점이다. 아래 문서와 공통·기법별 프롬프트를 같은 커밋 기준으로 사용한다. 별도의 저장소, 서버, PR은 필요하지 않다.
+연구원은 동일한 버전의 명세·프롬프트·평가 기준을 사용한다.
 
-## 먼저 읽을 문서
+| 순서 | 문서 |
+| --- | --- |
+| 1 | [실험 계획서](experiment-plan.md) |
+| 2 | [학생 기능 요구사항](requirements.md) · [공식 자료](door-sources.md) |
+| 3 | [공통 실험 수행 가이드](development.md) |
+| 4 | [공통 및 기법별 프롬프트](../prompts/README.md) |
+| 5 | [결과보고서 양식](experiments/template.md) |
+| 6 | [평가 및 교차검증 기준](evaluation.md) |
+| 7 | [Gold 작성 가이드](../evaluation/reference/README.md) |
+| 8 | [자동 평가 도구](../evaluation/README.md) · [교차검증 양식](experiments/review-template.md) |
+| 9 | [결과 제출 규칙](../results/README.md) |
 
-| 순서 | 문서 | 내용 |
-| --- | --- | --- |
-| 1 | [실험 계획서](experiment-plan.md) | 목적, 범위, 역할, 일정과 종료 조건 |
-| 2 | [DOOR 공식 공개 자료](door-sources.md) 및 [공통 기능 명세](requirements.md) | 출처·공통 요구사항 ID·현행 및 실행 권한 확인 |
-| 3 | [공통 실험 수행 가이드](development.md) | Gemini/로컬 LLM, Playwright, 실험 절차와 실행 환경 기록 |
-| 4 | [공통 및 기법별 프롬프트](../prompts/README.md) | 테스트 조건 분석부터 보고서 작성까지 AI에 지시 |
-| 5 | [결과보고서 및 제출 양식](experiments/template.md) | 공통 구조화 파일 및 실험 기록 |
-| 6 | [평가·교차검증 기준](evaluation.md) | 커버리지, 판정, 결함 탐지, 자동화 수준 |
-| 7 | [교차검증 양식](experiments/review-template.md) | 사람 기준과 AI 결과의 대응 및 판정 |
-| 8 | [WebTestBench 기반 자동 평가 도구](../evaluation/README.md) | 검토 자료 생성, 지표 계산, 비교 결과 취합 |
-| 9 | [독립 Gold 작성 가이드 및 빈 양식](../evaluation/reference/README.md) | 공통 명세에서 교차검증 담당자가 독립 기준 조건 생성·확인 |
+## 실행 전 확인
 
-## 시작 전 담당자 확인
+- [ ] 현행 학생 기능 및 허용 범위 확정
+- [ ] 공통 Gemini 모델, Playwright 환경, 수행 한도 확정
+- [ ] 기법 및 교차검증 담당자 배정
+- [ ] 독립 Gold 기준 작성 및 동결(검증 대상 AI 결과 열람 전)
+- [ ] Python 3.10 이상에서 평가 도구 실행 확인
 
-- [ ] 운영 시스템 책임자의 테스트 허용 범위와 계정·데이터 처리 조건 확인
-- [ ] 공개 자료 기반의 공통 기능 ID 초안 검토, 현행 및 기대결과 근거 확인, 불명확한 명세 구분
-- [ ] 다섯 연구원이 동일한 Gemini 모델과 도구를 실제 사용할 수 있는지 점검
-- [ ] 공통 Playwright 실행 환경 및 기법별 시간 한도 확정
-- [ ] 실험 담당자 및 교차검증자 배정, 평가용 기준 조건 비공개 보관
-- [ ] 연구원 PC에서 Python 3.10+ 및 자동 평가 도구 사용 확인
-
-공통 연구 방법과 양식은 작성되었으나, 확인되지 않은 실제 권한·명세와 모델 상태는 확정된 사실로 취급하지 않는다. 실행 전 위 확인을 마쳐야 한다.
-
-[연구 개요](project.md) · [설계 결정 기록](decisions/README.md) · [실험 기록 목록](experiments/README.md) · [최종 보고서](report/README.md)
+[연구 개요](project.md) · [설계 결정 기록](decisions/README.md) · [실험 기록](experiments/README.md) · [종합 보고서](report/README.md)

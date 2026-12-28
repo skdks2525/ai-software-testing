@@ -10,7 +10,8 @@ AI가 테스트 조건 분석부터 테스트케이스 설계, 자동화 실행,
 
 - 대상: [동의대학교 DOOR](https://door.deu.ac.kr/)
 - 범위: 학생에게 제공되는 기능 중 테스트가 허가된 전체 기능의 **블랙박스(명세 기반) 테스팅**
-- 환경: 본인의 학생 계정, 개인 PC의 Playwright
+- 환경: 본인의 학생 계정, 개인 PC의 Playwright Test 1.66.1(Chromium·TypeScript)
+- Gemini 실행 도구: Antigravity CLI 통일 권장 (편집기 자유 선택)
 - 비교: 대학생 Google AI Pro의 Gemini Neon과 테스팅 특화 로컬 LLM
 - 기법: 동등 분할, 경계값 분석, 원인-결과 그래프, 결정 테이블, 상태 전이
 

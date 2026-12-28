@@ -41,7 +41,7 @@ tc_id,attempt_no,execution_status,actual_result,ai_verdict,verdict_reason,eviden
 
 실행 상태: `completed`, `automation_error`, `blocked`, `not_run`. AI 판정: `PASS`, `FAIL`, `UNKNOWN`. 실제 미실행 TC도 한 행으로 남긴다. 재시도는 attempt_no로 분리하되 동일 TC를 새 케이스로 집계하지 않는다. 로컬 원본 증거는 승인된 경우에 한해 비민감한 ID만 사용한다.
 
-`run-info.md`에는 모델 ID·버전·모드, 추론 위치, 에이전트·Playwright·브라우저 버전, 명세 및 프롬프트 커밋, 실행 날짜·기간, 시간·요청 한도, 실제 환경 차이, 단계별 시간, 개입 내역을 남긴다. 데이터 및 계정 비밀값 자체는 기록하지 않는다.
+`run-info.md`에는 모델 ID·버전·모드, 추론 위치, 에이전트·추론 수준·Playwright(공통 1.66.1)·Chromium·Node.js 버전, 명세 및 프롬프트 커밋, 실행 날짜·기간, 시간·요청 한도, 실제 환경 차이, 단계별 시간, 개입 내역을 남긴다. 데이터 및 계정 비밀값 자체는 기록하지 않는다.
 
 ---
 

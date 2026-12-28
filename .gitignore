@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+auth/
+.auth/
+storage_state*.json
+cookies*.json
+
+# Private / unredacted artifacts
+private/
+raw/
+raw-data/
+browser-profile/
+playwright/.auth/
+test-results/
+playwright-report/
+*.har
+*.log
+
+# Local LLM weights, caches and training data
+models/
+checkpoints/
+outputs/
+wandb/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+local-llm/datasets/data/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

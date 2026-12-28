@@ -57,6 +57,8 @@ tc_id,attempt_no,execution_status,actual_result,ai_verdict,verdict_reason,eviden
 - 기법:
 - 프롬프트 커밋:
 - 일시 및 소요 시간:
+- 기법별 실험 시간 한도 (초기 임시값 60분 또는 확정 변경값):
+- 종료 이유 및 한도 도달 시 미완료 단계:
 - 상태: 계획 / 진행 / 완료 / 중단
 
 ### 1. 테스트 대상 및 기법 적용 근거

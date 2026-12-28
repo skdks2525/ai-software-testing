@@ -18,7 +18,7 @@
 4. 원본 AI 보고서(공개 가능한 내용만)와 교차검증 결과의 분리 기록
 5. 한계, 사람 개입 횟수와 소요 시간
 
-[실험 기록 양식](docs/experiments/template.md)을 사용한다. 미실행·접근 불가·판단 불가는 별도 상태로 기록한다.
+[공통 자료 목차](docs/README.md)와 [실험 기록 양식](docs/experiments/template.md)을 사용하고, [교차검증 양식](docs/experiments/review-template.md)은 AI 결과와 분리한다. 미실행·접근 불가·판단 불가는 별도 상태로 기록한다.
 
 ## 공개 저장소 주의
 

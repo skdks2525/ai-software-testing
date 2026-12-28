@@ -67,7 +67,7 @@ flowchart TD
 | 모델별 동일 기법 시간 한도 | 60분 (초기 임시값, 실험 전 조정 가능) |
 | 자동화 실행량·빈도·동시성 | 허가 범위 확인 필요 |
 | 학생 기능 범위·비교 가능한 강좌 조건 | 확인 필요 |
-| 평가 표본 규칙 | [평가 기준](evaluation.md)에서 확정 |
+| 교차검증 | 모델·기법별 전체 TC 전수검증 (확정) |
 
 도구 동작 확인은 본 실험과 분리하여 수행한다. 실행 조건이 확정되기 전에 DOOR 자동화 테스트를 시작하지 않는다.
 
@@ -80,7 +80,7 @@ flowchart TD
 5. 승인된 기능과 안전한 동작에 한해 순차 실행(한 워커 기본)한다. 요청 한도를 준수하고 권한·데이터·환경상의 미실행 사유를 기록한다.
 6. AI가 관찰값과 명세상 기대결과를 비교하여 판정하고 [결과보고서](experiments/template.md)를 작성한다.
 7. [결과 저장 규칙](../results/README.md)에 맞춰 공개용 결과를 제출한다.
-8. 교차검증자는 [Gold 작성 가이드](../evaluation/reference/README.md)에 따라 대상 AI 결과를 읽기 전에 독립 기준을 동결한다. 결과 제출 후 [자동 평가 도구](../evaluation/README.md)의 prepare → 사람 확인 → score 순서로 검증한다.
+8. 교차검증자는 [Gold 작성 가이드](../evaluation/reference/README.md)에 따라 대상 AI 결과를 읽기 전에 독립 기준을 동결한다. 결과 제출 후 [자동 평가 도구](../evaluation/README.md)의 prepare (`--sample-size 0`) → 전체 TC·조건 대응·증거 사람 확인 → score 순서로 전수검증한다.
 
 ```mermaid
 flowchart TD

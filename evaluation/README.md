@@ -2,7 +2,7 @@
 
 허가된 DOOR 학생 기능의 실험을 교차검증하기 위한 로컬 CLI다. Python 3.10 이상 표준 라이브러리를 사용한다.
 
-- **자동:** 공통 CSV 형식·ID 연결 검증, 같은 요구사항 안의 조건 대응 후보 추천, 표본 추출, 정량 지표 계산, 모델별 결과 CSV 취합
+- **자동:** 공통 CSV 형식·ID 연결 검증, 같은 요구사항 안의 조건 대응 후보 추천, 전체 검토 목록 생성, 정량 지표 계산, 모델별 결과 CSV 취합
 - **사람 확인:** 독립 Gold 기준 작성, 후보 의미 대응 확정, 기법과 기대결과 유효성, 실제 실행 증거 및 결함 여부, AI 보고서 충실도
 - 문장 유사도는 조건 대응 후보 추천에만 쓴다. 실제 의미·기대결과·실행의 옳고 그름을 판정하지 않는다.
 - 공개된 WebTestBench v0.0의 커버리지·결함 분류·Precision/Recall/F1 평가 개념을 독립적으로 구현했다. 원본 코드의 LLM 판정 API나 전체 벤치마크를 설치하지 않는다. 원본과 동일한 벤치마크 점수 또는 검증된 제품으로 주장하지 않는다.
@@ -14,9 +14,9 @@
 flowchart TD
     A["공통 명세"] --> B["AI 실험 보고서 및 CSV 제출"]
     A --> C["다른 연구원: 독립 Gold 기준 작성"]
-    B --> D["prepare: 형식 검증 · 표본 선택 · 조건 대응 후보"]
+    B --> D["prepare: 형식 검증 · 전체 검토 목록 · 조건 대응 후보"]
     C --> D
-    D --> E["연구원: 대응 확정 · 표본 검증 · 결함 확인"]
+    D --> E["연구원: 대응 확정 · 전체 TC 검증 · 결함 확인"]
     E --> F["score: 커버리지 · 정확도 · 결함 탐지 지표 계산"]
     F --> G["교차검증 보고서 + 평가 JSON 제출"]
     G --> H["aggregate: 모델 및 기법별 비교 CSV"]
@@ -34,17 +34,17 @@ flowchart TD
 저장소 루트에서 실행한다. 아래 값은 경로 예시이며 실제 실험 ID와 경로로 바꾼다. Python 3 명령이 `python3`인 환경에서는 이를 사용한다.
 
 ```powershell
-python evaluation/scoring.py prepare --run "results/frontier/door/equivalence-partitioning/door-ep-gemini-r01" --gold "private/gold-ep.csv" --experiment-id "door-ep-gemini-r01" --technique equivalence-partitioning --out "private/review-ep-gemini" --sample-size 30
+python evaluation/scoring.py prepare --run "results/frontier/door/equivalence-partitioning/door-ep-gemini-r01" --gold "private/gold-ep.csv" --experiment-id "door-ep-gemini-r01" --technique equivalence-partitioning --out "private/review-ep-gemini" --sample-size 0
 ```
 
-`--sample-size 0`(기본값)은 전수 검증 대상, `--sample-size 30`은 초과 시 무작위 30개(기본 시드 42)다. 표본 원칙을 실험 전에 확정하고 동일하게 적용한다. 조건 대응 후보는 표본 외 전체 TC에서 만들지만 문장 유사도만으로 확정하지 않는다.
+이번 DOOR 사례 연구는 전수검증으로 확정했다. `--sample-size 0`(기본값)을 사용해 전체 TC의 검토 목록을 생성한다. 도구에 표본 추출 옵션도 있으나 이번 실험에서는 사용하지 않는다. 조건 대응 후보는 전체 TC에서 만들되 문장 유사도만으로 확정하지 않는다.
 
 생성 파일:
 
 - `tc-review.csv`: 검토 대상 TC, 기법 및 설계/실행/판정 확인 체크리스트
 - `condition-mapping.csv`: 같은 요구사항에서 유사한 기준 조건 후보 (최대 3개/TC, 초기 상태 pending)
 - `report-review.csv`: 5가지 보고서 충실도 항목
-- `review-meta.json`: 모집단 수, 표본 ID와 시드
+- `review-meta.json`: 전체 TC 수 및 검토 대상 ID (도구의 표본 관련 메타데이터 포함)
 
 준비 단계는 기존 검토 파일을 덮어쓰지 않는다. 대상 폴더를 새로 지정한다.
 
@@ -76,7 +76,7 @@ python evaluation/scoring.py prepare --run "results/frontier/door/equivalence-pa
 python evaluation/scoring.py score --run "results/frontier/door/equivalence-partitioning/door-ep-gemini-r01" --gold "private/gold-ep.csv" --experiment-id "door-ep-gemini-r01" --technique equivalence-partitioning --model gemini --review "private/review-ep-gemini" --out "private/review-ep-gemini/score.json" --mapping-complete
 ```
 
-**`--mapping-complete`는 전체 기준 조건과 대응을 사람이 실제로 확인했을 때만 지정한다.** 표본 TC의 타당성 검토와 전체 조건 대응 검토는 별개다. pending 또는 unknown 대응이 남으면 최종 커버리지/결함 지표를 확정하지 않는다. 이 플래그가 없으면 커버리지는 확인된 하한만 표시하고 결함 탐지 Precision/Recall/F1은 N/A 처리한다.
+**`--mapping-complete`는 전체 기준 조건과 대응을 사람이 실제로 확인했을 때만 지정한다.** 전체 TC의 타당성 검토와 전체 조건 대응 검토는 별개이며 둘 다 완료해야 한다. 미검토 항목이 남으면 전수검증 완료로 주장하지 않는다. pending 또는 unknown 대응이 남으면 최종 커버리지/결함 지표를 확정하지 않는다. 이 플래그가 없으면 커버리지는 확인된 하한만 표시하고 결함 탐지 Precision/Recall/F1은 N/A 처리한다.
 
 출력 값은 비율 0~1이며 `numerator`, `denominator`, `value`를 함께 저장한다. 분모가 0이면 null(N/A)이다. 결함을 양성(positive)으로 두고, 확정된 실행 가능 Gold 조건에서 TP/FP/FN/TN을 계산한다. 미탐지는 결함 신호 없음으로 보되 제품이 정상 실행되었다고 주장하지 않는다. 독립적으로 실제 결함이 있는 기준 조건이 없으면 Recall과 F1은 N/A이며, Precision은 확인된 AI 결함 주장 분모가 있을 때만 값이 생긴다.
 
@@ -93,7 +93,7 @@ TC 평가에는 최초 기록된 시도 및 검토 대상의 분모를 적용한
 python evaluation/scoring.py aggregate --inputs "private/review-ep-gemini/score.json" "private/review-ep-local/score.json" --out "private/comparison.csv"
 ```
 
-종합 CSV는 실행별 지표·분자·분모·상태(N/A, LOWER_BOUND, REVIEWED)를 보존한다. 기법별 비교 및 공통 기법의 평균은 보고서 작성 단계에서 비교 조건과 미검증 항목을 확인하여 실시한다. 표본 결과를 사이트 전체 정확도로 일반화하지 않는다.
+종합 CSV는 실행별 지표·분자·분모·상태(N/A, LOWER_BOUND, REVIEWED)를 보존한다. 기법별 비교 및 공통 기법의 평균은 보고서 작성 단계에서 비교 조건과 미검증 항목을 확인하여 실시한다. 검증된 조건의 결과를 사이트 전체 정확도로 일반화하지 않는다.
 
 ## 시험
 

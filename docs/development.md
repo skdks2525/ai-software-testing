@@ -2,14 +2,14 @@
 
 ## 1. 실험 환경
 
-| 항목 | Gemini | 특화 로컬 LLM |
+| 항목 | Gemini Neon | 특화 로컬 LLM |
 | --- | --- | --- |
-| 추론 | Google AI Pro (클라우드) | 개인 PC |
+| 추론 | Gemini Neon · Google AI Pro (클라우드) | 개인 PC |
 | 실행 도구 | Gemini 기반 코딩 에이전트 · 확정 필요 | 로컬 실행 도구 · 확정 필요 |
 | 브라우저 테스트 | 개인 PC의 Playwright | 개인 PC의 Playwright |
 | 사용자 | 본인의 학생 계정 | 본인의 학생 계정 |
 
-Gemini 웹 채팅에서 생성된 코드를 사람이 실행하는 방식은 AI 자율 실행과 구분한다. 가능한 동일 Playwright API·브라우저·출력 형식을 사용한다. [Google AI Pro 안내](https://support.google.com/googleone/answer/14534406) · [Playwright 문서](https://playwright.dev/docs/intro)
+Gemini 웹 채팅에서 생성된 코드를 사람이 실행하는 방식은 AI 자율 실행과 구분한다. 편집기는 자유롭게 선택할 수 있으나 동일 에이전트·모델·버전·추론 설정·실행 도구가 유지되어야 한다. 모델 자동 변경 또는 다른 모델을 사용하는 오케스트레이션은 제외한다. 가능한 동일 Playwright API·브라우저·출력 형식을 사용한다. [Google AI Pro 안내](https://support.google.com/googleone/answer/14534406) · [Playwright 문서](https://playwright.dev/docs/intro)
 
 ```mermaid
 flowchart TD
@@ -30,7 +30,8 @@ flowchart TD
 | 항목 | 확정값/상태 |
 | --- | --- |
 | 명세 및 프롬프트 버전 | 확인 필요 |
-| Gemini 모델 ID·모드·접근 도구 | 확인 필요 |
+| Gemini 모델 | Gemini Neon (확정) |
+| Gemini 추론 수준·에이전트·버전 | 확정 필요 (High 권장) |
 | 로컬 모델 리비전·특화 방법·실행 도구 | 확인 필요 |
 | Playwright·브라우저 버전 | 확인 필요 |
 | 경계값 분석 | 2-value/3-value 선택 (3-value 권장) |
@@ -44,7 +45,7 @@ flowchart TD
 
 ## 3. 실험 순서
 
-1. [공통 요구사항](requirements.md)에서 연구에 허가된 학생 기능 범위, 담당 기법 및 실행 조건을 확인한다.
+1. [공통 요구사항](requirements.md)에서 공통 초기 학생 기능 명세, 담당 기법 및 실행 조건을 확인한다. 현행 기능 확인은 각 연구원이 수행하고 변경·미확인 항목을 기록한다. 허용 범위 밖 테스트는 실행하지 않는다.
 2. [공통 프롬프트](../prompts/common.md), [기법별 프롬프트](../prompts/README.md)와 확정된 공통 명세를 AI에 제공한다.
 3. AI가 포함된 전체 기능의 기법 적용 여부를 분석하고 테스트 조건·TC를 생성한다. 미적용 기능과 이유를 기록한다.
 4. TC ID가 연결된 Playwright 스크립트를 생성하고 실행 전 허용 범위와 학업 기록에 대한 영향을 검토한다.

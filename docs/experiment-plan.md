@@ -11,7 +11,7 @@ DOOR 사례에 대한 탐색적 실험이며, 결과를 바탕으로 후속 연�
 
 ## 2. 대상 및 범위
 
-동의대학교 DOOR에서 본인의 학생 계정으로 접근 가능한 기능 중 테스트가 허가된 전체 기능을 대상으로 한다. 별도의 테스트 강좌나 계정을 전제로 하지 않는다. [학생 기능 요구사항](requirements.md)에서 공통 명세와 허용 범위를 확정하고, 기법별 적용 가능 여부를 AI가 분석한다. 교수자·관리자 기능과 타인 데이터는 제외한다. 허용 범위 안에서도 구체적인 TC 실행이 불가능하면 이유를 기록한다.
+동의대학교 DOOR에서 본인의 학생 계정으로 접근 가능한 기능 중 테스트가 허가된 전체 기능을 대상으로 한다. 별도의 테스트 강좌나 계정을 전제로 하지 않는다. [학생 기능 요구사항](requirements.md)을 공통 초기 명세로 제공하고, 연구원이 AI와 함께 현행 기능과 기법별 적용 가능성을 확인한다. 명세 변경 사항은 공통 버전에 반영하고 두 모델에 동일하게 적용한다. 실제 실행 전에 테스트 허용 범위를 확인한다. 교수자·관리자 기능과 타인 데이터는 제외한다. 허용 범위 안에서도 구체적인 TC 실행이 불가능하면 이유를 기록한다.
 
 블랙박스(명세 기반) 테스팅은 외부에서 관찰할 수 있는 UI·DOM·동작을 활용하며 현행 관찰값 자체를 명세상의 정답으로 간주하지 않는다.
 
@@ -19,20 +19,20 @@ DOOR 사례에 대한 탐색적 실험이며, 결과를 바탕으로 후속 연�
 
 | 연구원 | 실험군 | 담당 테스팅 기법 | 기법 ID |
 | --- | --- | --- | --- |
-| R1 | Gemini | 동등 분할 | equivalence-partitioning |
-| R2 | Gemini | 경계값 분석 | boundary-value-analysis |
-| R3 | Gemini | 원인-결과 그래프 | cause-effect-graphing |
-| R4 | Gemini | 결정 테이블 | decision-table |
-| R5 | Gemini | 상태 전이 | state-transition |
+| R1 | Gemini Neon | 동등 분할 | equivalence-partitioning |
+| R2 | Gemini Neon | 경계값 분석 | boundary-value-analysis |
+| R3 | Gemini Neon | 원인-결과 그래프 | cause-effect-graphing |
+| R4 | Gemini Neon | 결정 테이블 | decision-table |
+| R5 | Gemini Neon | 상태 전이 | state-transition |
 | R6 | 테스팅 특화 로컬 LLM | 전체 5개 기법 및 결과 취합 | local |
 
-Gemini는 대학생 Google AI Pro로 통일한다. 로컬 LLM 담당자는 모델을 특화하고 동일한 5개 기법을 수행한다. 양 실험군은 개인 PC에서 Playwright로 브라우저 테스트를 실행한다. Gemini 추론은 클라우드에서, 로컬 LLM 추론은 개인 PC에서 수행한다.
+프론티어 모델은 대학생 Google AI Pro의 Gemini Neon으로 통일한다. AI 에이전트 및 추론 수준은 공통 조건으로 확정한다. 편집기 종류가 달라도 동일 에이전트·모델·설정·도구가 유지되어야 한다. 로컬 LLM 담당자는 모델을 특화하고 동일한 5개 기법을 수행한다. 양 실험군은 개인 PC에서 Playwright로 브라우저 테스트를 실행한다. Gemini 추론은 클라우드에서, 로컬 LLM 추론은 개인 PC에서 수행한다.
 
 ## 4. 실험 절차
 
 ```mermaid
 flowchart TD
-    A["학생 명세·허용 범위·공통 자료 확정"] --> B["Gemini: 기법별 독립 실험"]
+    A["학생 초기 명세·허용 범위·공통 자료"] --> B["Gemini: 기법별 독립 실험"]
     A --> C["특화 로컬 LLM: 전체 기법 실험"]
     B --> D["조건 분석 · TC 생성"]
     C --> D

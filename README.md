@@ -27,7 +27,7 @@ flowchart TD
     D["프론티어 LLM 실험<br/>테스트 설계 → 실행 → 판정 → AI 보고서 작성"]
     E["로컬 LLM 실험<br/>테스트 설계 → 실행 → 판정 → AI 보고서 작성"]
     F["GitHub에 실험 결과 및 공개 가능한 증거 제출"]
-    G["연구원 간 교차검증<br/>테스트 설계 · 실행 · 판정 · 보고서 확인"]
+    G["WebTestBench 기반 자동 평가 및 연구원 교차검증<br/>조건 대응 · 실행 · 판정 · 보고서 확인"]
     H["결과 비교 및 종합 보고서 작성"]
     A --> B --> D --> F
     A --> C --> E --> F
@@ -45,7 +45,7 @@ flowchart TD
     C --> D["AI 테스트 자동화 및 실행"]
     D --> E["AI 결과 판정"]
     E --> F["AI 결과보고서 작성"]
-    F --> G["연구원 간 교차검증"]
+    F --> G["WebTestBench 기반 평가 · 연구원 교차검증"]
 ```
 
 공통 자료에는 테스트 대상의 명세, 테스팅 기법의 지침, 실험 조건 및 평가 기준을 제공하되, 정답 테스트케이스는 제공하지 않는다. 각 연구원은 담당 기법에 따라 AI가 테스트 조건 분석부터 보고서 작성까지 수행하도록 한다. 사람은 결과를 독립적으로 교차검증하며, 실험 중 직접 개입한 경우 횟수와 이유를 기록한다.
@@ -69,6 +69,7 @@ flowchart TD
 - [공통 명세 및 허용 범위](docs/requirements.md): 테스트 대상, 기능 명세, 기대결과의 근거, 사용 가능한 계정과 권한(계정 정보 자체는 공개 금지). 완성된 테스트케이스는 제공하지 않음
 - [공통 실험 수행 절차](docs/development.md) 및 [기법별 프롬프트](prompts/README.md): 모델·실행 도구·입력·기록 방법
 - [평가 및 교차검증 기준](docs/evaluation.md): 유효성, 실행 및 판정 정확도, 커버리지, 보고서 품질
+- [자동 평가 도구](evaluation/README.md): 교차검증 자료 준비, 지표 자동 산출, 결과 취합
 - [공통 실험 및 결과보고서 양식](docs/experiments/template.md): AI 출력과 사람 검증 기록을 구분
 
 위 자료는 [연구원 공통 문서 목차](docs/README.md)에서 한 번에 확인할 수 있다. 합의한 방법과 실행·평가 양식은 작성되었으나, 실제 DOOR 명세·허가 범위와 공통 모델/환경/시간 한도는 실행 전 확인해야 한다.
@@ -101,6 +102,10 @@ ai-software-testing/
 │   ├── experiments/
 │   └── report/
 ├── prompts/
+├── evaluation/
+│   ├── scoring.py
+│   ├── reference/
+│   └── tests/
 ├── local-llm/
 │   ├── configs/
 │   ├── datasets/
@@ -121,6 +126,7 @@ ai-software-testing/
 - [실험 기록 양식](docs/experiments/template.md)
 - [기법별 프롬프트](prompts/README.md)
 - [로컬 LLM 구성](local-llm/README.md)
+- [WebTestBench 기반 자동 평가 도구](evaluation/README.md)
 - [결과 저장 규칙](results/README.md)
 - [기여 및 협업 규칙](CONTRIBUTING.md)
 

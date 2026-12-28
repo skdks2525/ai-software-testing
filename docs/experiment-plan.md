@@ -50,7 +50,7 @@ flowchart TD
     E --> G["Playwright 실행 · AI 판정 · AI 보고서"]
     F --> H["GitHub 공개용 결과 제출"]
     G --> H
-    H --> I["연구원 교차검증 · 지표 계산"]
+    H --> I["WebTestBench 기반 평가 · 연구원 교차검증"]
     I --> J["기법 및 모델별 비교 · 최종 보고"]
 ```
 
@@ -106,4 +106,4 @@ R1 결과는 R2, R2 결과는 R3, R3 결과는 R4, R4 결과는 R5, R5 결과는
 
 [평가 기준](evaluation.md)에 따라 커버리지, 판정 정확도, 결함 탐지 Precision·Recall·F1(확정된 결함 기준이 있을 때), 테스트 실행 품질 및 사람 개입, 소요 시간, 보고서 충실도를 각각 보고한다. 임의 배점의 종합점수는 주 평가로 사용하지 않는다.
 
-[공통 제출 양식](experiments/template.md)을 사용하고 [결과 저장 규칙](../results/README.md)의 경로에 공개 가능한 결과를 올린다. 사람 검증 결과는 [교차검증 양식](experiments/review-template.md)에 따라 분리 저장한다.
+[공통 제출 양식](experiments/template.md)을 사용하고 [결과 저장 규칙](../results/README.md)의 경로에 공개 가능한 결과를 올린다. 사람 검증 결과는 [교차검증 양식](experiments/review-template.md)에 따라 분리 저장한다. [자동 평가 도구](../evaluation/README.md)로 조건 대응 후보 및 검토 자료를 생성하고, 사람 확인 후 자동 계산한 score.json과 최종 검증 보고서를 제출한다.

@@ -35,19 +35,21 @@
 
 ## 3. 구조화 교차검증 데이터
 
-자동 집계용으로 아래 헤더를 가진 `tc-review.csv`, `condition-mapping.csv`, `gold-summary.csv`를 사용하는 것을 권장한다. 공개 금지 원본에 대해서는 데이터 전체 대신 공개 가능한 ID 및 검증 결과만 남긴다.
+[자동 평가 도구](../../evaluation/README.md)의 prepare 명령을 사용하여 `tc-review.csv`, `condition-mapping.csv`, `report-review.csv`, `review-meta.json`을 생성한다. Gold는 `gold-summary.csv` 빈 양식에서 독립 작성하며 모델에게 제공하지 않는다. 공개 금지 원본에 대해서는 데이터 전체 대신 공개 가능한 ID 및 검증 결과만 남긴다.
 
 ```csv
-experiment_id,tc_id,spec_ok,technique_ok,input_ok,expected_ok,reproducible,non_duplicate,design_class,execution_correct,human_verdict,ai_verdict,reason
+experiment_id,tc_id,review_status,spec_ok,technique_ok,input_ok,expected_ok,reproducible,non_duplicate,design_class,execution_correct,human_verdict,ai_verdict,reason
 ```
 
 ```csv
-experiment_id,tc_id,gold_id,design_covered,execution_covered,defect_signal,match_basis
+experiment_id,tc_id,gold_id,match_status,design_covered,execution_covered,defect_signal,match_basis
 ```
 
 ```csv
 gold_id,requirement_id,technique,condition_description,expected_basis,execution_allowed,human_verdict,verification_basis
 ```
+
+`review_status`는 pending/completed, `match_status`는 pending/accepted/rejected로 기록한다. 자동 후보는 확정된 의미 대응이 아니다. 모든 accepted 대응에는 사람이 확인한 근거가 필요하다. 검토 완료 후 score 명령으로 지표를 산출하고, 전체 대응 확인을 완료한 경우에만 --mapping-complete를 사용한다. 미확인 조건은 N/A 또는 하한 표시로 남긴다. `report-review.csv`는 도구가 자동 생성하는 5개 항목을 확인한다.
 
 실험 ID는 다른 모델을 구분한다. 결함 신호는 해당 기준에 대한 AI의 실제 결함 주장 여부이며 PASS/FAIL 실행 상태 자체와 혼동하지 않는다. 표본을 쓴 경우 표본 표시와 표본 ID를 명시한다.
 
@@ -66,7 +68,7 @@ gold_id,requirement_id,technique,condition_description,expected_basis,execution_
 | 보고서 충실도 | | | |
 | 소요 시간, 사람 개입 횟수 | | | |
 
-[평가 기준](../evaluation.md)의 정의를 사용한다. 판단 불가능하거나 분모가 0인 지표는 N/A로 표시한다. 사이트 전체 실제 결함 수를 확인하지 못한 경우 전체 결함 탐지율로 해석하지 않는다.
+[평가 기준](../evaluation.md)의 정의를 사용한다. 도구에서 생성한 score.json의 지표와 분자·분모·상태를 기록하며 원본 AI 보고서는 보존한다. 공개용 score.json 및 이 최종 교차검증 보고서는 결과 폴더에 제출한다. 판단 불가능하거나 분모가 0인 지표는 N/A로 표시한다. 사이트 전체 실제 결함 수를 확인하지 못한 경우 전체 결함 탐지율로 해석하지 않는다.
 
 ## 5. 보고서 충실도 검증
 

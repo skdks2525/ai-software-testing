@@ -8,3 +8,4 @@
 
 | 실험 ID | 대상 | 기법 | 모델 | 상태 | 결과 링크 | 검증 링크 |
 | --- | --- | --- | --- | --- | --- | --- |
+| door-equivalence-partitioning-gemini-r01 | DOOR (학생) | 동등 분할 | Gemini Neon (High) | 완료 | [결과](../../results/frontier/door/equivalence-partitioning/door-equivalence-partitioning-gemini-r01/report.md) | 미완료 (R2 예정) |

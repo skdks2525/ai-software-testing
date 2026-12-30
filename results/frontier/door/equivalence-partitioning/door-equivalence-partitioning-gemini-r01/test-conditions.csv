@@ -1,0 +1,96 @@
+﻿condition_id,requirement_id,technique,condition_description,basis,expected_behavior,coverage_target,linked_tc_ids,design_status,reason
+EP-003-V1,DOOR-REQ-STU-003,equivalence-partitioning,[유효] 유효한 본인 학번과 유효한 본인 비밀번호 조합,DOOR-S03 2단계,학생 세션 시작 성공,유효 클래스,TC-EP-001,covered,동등 클래스 대표값 TC로 충족
+EP-003-I1,DOOR-REQ-STU-003,equivalence-partitioning,[무효] 학번 누락(빈 문자열) 및 비공백 비밀번호,DOOR-S03 2단계(학번 입력 필수 전제),로그인 거부 및 세션 미생성(문구 UNKNOWN),무효 클래스,TC-EP-002,covered,동등 클래스 대표값 TC로 충족
+EP-003-I2,DOOR-REQ-STU-003,equivalence-partitioning,[무효] 비공백 학번 및 비밀번호 누락(빈 문자열),DOOR-S03 2단계(비밀번호 입력 필수 전제),로그인 거부 및 세션 미생성(문구 UNKNOWN),무효 클래스,TC-EP-003,covered,동등 클래스 대표값 TC로 충족
+EP-003-I3,DOOR-REQ-STU-003,equivalence-partitioning,[무효] 유효하지 않거나 불일치하는 학번/비밀번호 조합,DOOR-S03 2단계,인증 실패 및 세션 미생성(세부 정책 UNKNOWN),무효 클래스,TC-EP-004,covered,동등 클래스 대표값 TC로 충족
+EP-005-V1,DOOR-REQ-STU-005,equivalence-partitioning,[유효] 안내된 세션 만료 조건 이내 활동/요청,DOOR-S03 FAQ,학생 세션 유지,유효 클래스,TC-EP-005,covered,동등 클래스 대표값 TC로 충족
+EP-005-I1,DOOR-REQ-STU-005,equivalence-partitioning,[무효] 세션 만료 조건 초과 후 요청,"DOOR-S03 FAQ(자동 로그아웃 언급, 시간 미확인)",세션 자동 종료 및 재로그인 유도(구체 시간·UI UNKNOWN),무효 클래스,TC-EP-006,covered,동등 클래스 대표값 TC로 충족
+EP-007-V1,DOOR-REQ-STU-007,equivalence-partitioning,[유효] 제공되는 테마 분류 범주 A 선택,DOOR-S04 4쪽,해당 테마 분류의 콘텐츠 목록 표시,유효 클래스,TC-EP-007,covered,동등 클래스 대표값 TC로 충족
+EP-007-V2,DOOR-REQ-STU-007,equivalence-partitioning,[유효] 타 테마 분류 범주 B 선택(범주 간 구분),DOOR-S04 4쪽,선택한 타 테마 분류에 맞는 콘텐츠 목록으로 전환 표시,유효 클래스,TC-EP-008,covered,동등 클래스 대표값 TC로 충족
+EP-008-V1,DOOR-REQ-STU-008,equivalence-partitioning,[유효] 제공되는 전공 분류 범주 A 선택,DOOR-S04 4쪽,해당 전공 분류의 콘텐츠 목록 표시,유효 클래스,TC-EP-009,covered,동등 클래스 대표값 TC로 충족
+EP-008-V2,DOOR-REQ-STU-008,equivalence-partitioning,[유효] 타 전공 분류 범주 B 선택(범주 간 구분),DOOR-S04 4쪽,선택한 타 전공 분류에 맞는 콘텐츠 목록으로 전환 표시,유효 클래스,TC-EP-010,covered,동등 클래스 대표값 TC로 충족
+EP-010-V1,DOOR-REQ-STU-010,equivalence-partitioning,[유효] 접근 가능 콘텐츠와 일치하는 정상 검색어,DOOR-S04 4쪽(후보),일치하는 콘텐츠 목록 표시(세부 규칙 UNKNOWN),유효 클래스,TC-EP-011,covered,동등 클래스 대표값 TC로 충족
+EP-010-V2,DOOR-REQ-STU-010,equivalence-partitioning,[유효] 일치 콘텐츠가 없는 정상 문자열 검색어,DOOR-S04 4쪽(후보),빈 목록 또는 결과 없음 안내(문구 UNKNOWN),유효 클래스,TC-EP-012,covered,동등 클래스 대표값 TC로 충족
+EP-010-I1,DOOR-REQ-STU-010,equivalence-partitioning,[무효] 빈 문자열 또는 공백만 입력된 검색어,DOOR-S04 4쪽(후보),검색어 입력 요구 또는 전체 목록 표시(명세 미확인 UNKNOWN),무효 클래스,TC-EP-013,covered,동등 클래스 대표값 TC로 충족
+EP-012-V1,DOOR-REQ-STU-012,equivalence-partitioning,[유효] 본인 수강 이력이 존재하는 연도 선택,DOOR-S06 4쪽,선택 연도 기준 강좌 조회 가능,유효 클래스,TC-EP-014,covered,동등 클래스 대표값 TC로 충족
+EP-012-V2,DOOR-REQ-STU-012,equivalence-partitioning,[유효] 제공 목록 중 본인 수강 이력이 없는 연도 선택,DOOR-S06 4쪽,선택 연도 기준 빈 강좌 목록 처리,유효 클래스,TC-EP-015,covered,동등 클래스 대표값 TC로 충족
+EP-013-V1,DOOR-REQ-STU-013,equivalence-partitioning,[유효] 본인 수강 이력이 존재하는 학기 선택,DOOR-S06 4쪽,선택 학기 기준 강좌 조회 가능,유효 클래스,TC-EP-014,covered,동등 클래스 대표값 TC로 충족
+EP-013-V2,DOOR-REQ-STU-013,equivalence-partitioning,[유효] 제공 목록 중 본인 수강 강좌가 없는 학기 선택,DOOR-S06 4쪽,선택 학기 기준 빈 강좌 목록 처리,유효 클래스,TC-EP-016,covered,동등 클래스 대표값 TC로 충족
+EP-014-V1,DOOR-REQ-STU-014,equivalence-partitioning,[유효-출력] 선택 연도·학기에 본인 수강 강좌 1건 이상 존재,DOOR-S06 4쪽; DOOR-S02 3쪽,본인 수강 강좌 목록 항목 표시,유효 클래스,TC-EP-014,covered,동등 클래스 대표값 TC로 충족
+EP-014-V2,DOOR-REQ-STU-014,equivalence-partitioning,[유효-출력] 선택 연도·학기에 본인 수강 강좌 0건,DOOR-S06 4쪽; DOOR-S02 3쪽,빈 목록 또는 강좌 없음 안내 표시,유효 클래스,TC-EP-015;TC-EP-016,covered,동등 클래스 대표값 TC로 충족
+EP-017-V1,DOOR-REQ-STU-017,equivalence-partitioning,[유효-출력] 수업계획서가 등록된 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-017(후보),강좌의 수업계획서 정보가 정상 표시됨,유효 클래스,TC-EP-017,covered,동등 클래스 대표값 TC로 충족
+EP-017-V2,DOOR-REQ-STU-017,equivalence-partitioning,[유효-출력] 수업계획서가 미등록된 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-017(후보),미등록 안내 또는 빈 상태가 표시됨(구체 표시 방식 UNKNOWN),유효 클래스,TC-EP-018,covered,동등 클래스 대표값 TC로 충족
+EP-018-V1,DOOR-REQ-STU-018,equivalence-partitioning,[유효-출력] 주차별 수업 정보가 등록된 강좌,DOOR-S06 4쪽; DOOR-S03 주차별 수업; requirements.md DOOR-REQ-STU-018,주차별 수업 목록이 정상 표시됨,유효 클래스,TC-EP-019,covered,동등 클래스 대표값 TC로 충족
+EP-018-V2,DOOR-REQ-STU-018,equivalence-partitioning,[유효-출력] 주차별 수업 정보가 없는 강좌,DOOR-S06 4쪽; DOOR-S03 주차별 수업; requirements.md DOOR-REQ-STU-018,빈 목록 또는 등록된 수업 없음 안내 표시(구체 문구 UNKNOWN),유효 클래스,TC-EP-020,covered,동등 클래스 대표값 TC로 충족
+EP-021-V1,DOOR-REQ-STU-021,equivalence-partitioning,[유효-출력] 온라인 강의 차시가 제공되는 강좌,DOOR-S03 5~6단계; requirements.md DOOR-REQ-STU-021(후보),온라인 강의를 제공하는 차시 목록이 확인됨,유효 클래스,TC-EP-021,covered,동등 클래스 대표값 TC로 충족
+EP-021-V2,DOOR-REQ-STU-021,equivalence-partitioning,[유효-출력] 온라인 강의 차시가 없는 강좌,DOOR-S03 5~6단계; requirements.md DOOR-REQ-STU-021(후보),온라인 강의 차시 없음 상태 표시(구체 표시 방식 UNKNOWN),유효 클래스,TC-EP-022,covered,동등 클래스 대표값 TC로 충족
+EP-023-V1,DOOR-REQ-STU-023,equivalence-partitioning,[유효] 강의 영상 정상 재생 및 시청 완료 구간,DOOR-S03 6단계,영상 정상 재생 및 완료 반영(세부 기준 과정별 상이),유효 클래스,TC-EP-023,covered,동등 클래스 대표값 TC로 충족
+EP-023-I1,DOOR-REQ-STU-023,equivalence-partitioning,[무효] 완료 기준 미만 시점에서 영상 시청 중단,DOOR-S03 6단계,시청 미완료 상태 유지(구체 기준 UNKNOWN),무효 클래스,TC-EP-024,covered,동등 클래스 대표값 TC로 충족
+EP-024-V1,DOOR-REQ-STU-024,equivalence-partitioning,[유효-출력] 영상 학습 이력이 존재하는 상태(진행 중 또는 완료),DOOR-S03 7단계; requirements.md DOOR-REQ-STU-024,본인의 영상 학습 현황(진행/완료 상태 등)이 정상 표시됨,유효 클래스,TC-EP-025,covered,동등 클래스 대표값 TC로 충족
+EP-024-V2,DOOR-REQ-STU-024,equivalence-partitioning,[유효-출력] 영상 학습 이력이 없는 상태(미학습/미시작),DOOR-S03 7단계; requirements.md DOOR-REQ-STU-024,미학습/미진행 또는 이력 없음 상태가 표시됨(표시 형식 UNKNOWN),유효 클래스,TC-EP-026,covered,동등 클래스 대표값 TC로 충족
+EP-025-V1,DOOR-REQ-STU-025,equivalence-partitioning,[유효-출력] 출석 인정 상태의 차시/항목 존재,DOOR-S03 7~8단계; requirements.md DOOR-REQ-STU-025,본인의 출석 인정 여부가 출석 상태로 확인됨,유효 클래스,TC-EP-027,covered,동등 클래스 대표값 TC로 충족
+EP-025-V2,DOOR-REQ-STU-025,equivalence-partitioning,[유효-출력] 출석 미인정(결석/미완료 등) 상태 항목 존재,DOOR-S03 7~8단계; requirements.md DOOR-REQ-STU-025,미인정/결석/미완료 등 출석 미충족 상태가 구분 표시됨(세부 규칙 과정별 상이),유효 클래스,TC-EP-028,covered,동등 클래스 대표값 TC로 충족
+EP-026-V1,DOOR-REQ-STU-026,equivalence-partitioning,[유효-출력] 게시된 과제가 1건 이상 존재하는 강좌,DOOR-S02 4쪽; requirements.md DOOR-REQ-STU-026,게시된 과제 목록과 배정 상태가 정상 표시됨,유효 클래스,TC-EP-029,covered,동등 클래스 대표값 TC로 충족
+EP-026-V2,DOOR-REQ-STU-026,equivalence-partitioning,[유효-출력] 게시된 과제가 없는 강좌,DOOR-S02 4쪽; requirements.md DOOR-REQ-STU-026,빈 목록 또는 등록된 과제 없음 안내가 표시됨,유효 클래스,TC-EP-030,covered,동등 클래스 대표값 TC로 충족
+EP-029-V1,DOOR-REQ-STU-029,equivalence-partitioning,[유효-출력] 첨부자료가 제공된 과제,DOOR-S02 6쪽; requirements.md DOOR-REQ-STU-029,과제에서 제공하는 첨부자료를 열람/다운로드할 수 있음,유효 클래스,TC-EP-031,covered,동등 클래스 대표값 TC로 충족
+EP-029-V2,DOOR-REQ-STU-029,equivalence-partitioning,[유효-출력] 첨부자료가 제공되지 않은 과제,DOOR-S02 6쪽; requirements.md DOOR-REQ-STU-029,첨부자료 항목 미표시 또는 없음 안내(세부 UI UNKNOWN),유효 클래스,TC-EP-032,covered,동등 클래스 대표값 TC로 충족
+EP-030-V1,DOOR-REQ-STU-030,equivalence-partitioning,[유효-기간] 현재 시점이 제출 가능 기간 내인 과제,DOOR-S02 6~7쪽(후보),제출 가능 기간이 표시되고 제출 가능 상태로 구분됨,유효 클래스,TC-EP-033,covered,동등 클래스 대표값 TC로 충족
+EP-030-V2,DOOR-REQ-STU-030,equivalence-partitioning,[유효-기간] 제출 가능 기간이 경과(마감)된 과제,DOOR-S02 6~7쪽(후보),마감된 제출 기간이 표시됨(마감 표기 방식 UNKNOWN),유효 클래스,TC-EP-034,covered,동등 클래스 대표값 TC로 충족
+EP-030-V3,DOOR-REQ-STU-030,equivalence-partitioning,[유효-기간] 제출 시작일 이전(예정)인 과제,DOOR-S02 6~7쪽(후보),예정된 제출 기간이 표시됨(미개시 표기 방식 UNKNOWN),유효 클래스,TC-EP-035,covered,동등 클래스 대표값 TC로 충족
+EP-031-V1,DOOR-REQ-STU-031,equivalence-partitioning,[유효] 정상적인 과제물 파일 첨부,DOOR-S02 6쪽,파일이 제출 화면에 정상 첨부됨,유효 클래스,TC-EP-036,covered,동등 클래스 대표값 TC로 충족
+EP-031-I1,DOOR-REQ-STU-031,equivalence-partitioning,[무효] 과제물 파일 미선택/미첨부,DOOR-S02 6쪽,첨부 목록 비어 있음(필수 여부 UNKNOWN),무효 클래스,TC-EP-037,covered,동등 클래스 대표값 TC로 충족
+EP-031-I2,DOOR-REQ-STU-031,equivalence-partitioning,[무효] 제한 형식 또는 용량 초과 파일 첨부(세부 수치 미추정),DOOR-S02 6쪽(세부 제한 명세 미기재),첨부 거부 또는 오류 안내(구체 기준 UNKNOWN),무효 클래스,TC-EP-038,covered,동등 클래스 대표값 TC로 충족
+EP-032-V1,DOOR-REQ-STU-032,equivalence-partitioning,[유효] 제출 기간 내 유효 작성물 저장,DOOR-S02 6쪽,과제물 저장 성공,유효 클래스,TC-EP-039,covered,동등 클래스 대표값 TC로 충족
+EP-032-I1,DOOR-REQ-STU-032,equivalence-partitioning,[무효] 제출 기간 내 빈 본문·미첨부 상태 저장 시도,DOOR-S02 6쪽,저장 거부 또는 필수 입력 안내(UNKNOWN),무효 클래스,TC-EP-040,covered,동등 클래스 대표값 TC로 충족
+EP-032-I2,DOOR-REQ-STU-032,equivalence-partitioning,[무효] 제출 기간 외 과제물 저장 시도,DOOR-S02 6~7쪽,저장 불가/차단(구체 동작 UNKNOWN),무효 클래스,TC-EP-041,covered,동등 클래스 대표값 TC로 충족
+EP-033-V1,DOOR-REQ-STU-033,equivalence-partitioning,[유효-출력] 본인이 이미 제출한 과제,DOOR-S02 7쪽; requirements.md DOOR-REQ-STU-033,해당 과제의 상태가 제출 완료로 표시됨,유효 클래스,TC-EP-042,covered,동등 클래스 대표값 TC로 충족
+EP-033-V2,DOOR-REQ-STU-033,equivalence-partitioning,[유효-출력] 본인이 아직 제출하지 않은 과제,DOOR-S02 7쪽; requirements.md DOOR-REQ-STU-033,해당 과제의 상태가 미제출로 표시됨,유효 클래스,TC-EP-043,covered,동등 클래스 대표값 TC로 충족
+EP-034-V1,DOOR-REQ-STU-034,equivalence-partitioning,[유효] 제출 기간 내 유효 작성물 최종 제출 확정,DOOR-S02 6~7쪽(후보),최종 제출 확정(별도 동작 유무 UNKNOWN),유효 클래스,TC-EP-044,covered,동등 클래스 대표값 TC로 충족
+EP-034-I1,DOOR-REQ-STU-034,equivalence-partitioning,[무효] 미작성 또는 기간 만료 상태에서 최종 제출 시도,DOOR-S02 6~7쪽(후보),최종 제출 불가/차단(UNKNOWN),무효 클래스,TC-EP-045,covered,동등 클래스 대표값 TC로 충족
+EP-035-V1,DOOR-REQ-STU-035,equivalence-partitioning,[유효] 기제출 과제·허용 기간 내 유효 과제물 재제출,DOOR-S02 6~7쪽(후보),기존 제출물 갱신(허용 조건 UNKNOWN),유효 클래스,TC-EP-046,covered,동등 클래스 대표값 TC로 충족
+EP-035-I1,DOOR-REQ-STU-035,equivalence-partitioning,[무효] 제출 기간 종료 또는 재제출 비허용 조건에서 재제출 시도,DOOR-S02 6~7쪽(후보),재제출 차단(UNKNOWN),무효 클래스,TC-EP-047,covered,동등 클래스 대표값 TC로 충족
+EP-036-V1,DOOR-REQ-STU-036,equivalence-partitioning,[유효-출력] 평가 결과가 공개된 본인 과제,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-036(후보),공개된 본인의 과제 평가 결과가 표시됨,유효 클래스,TC-EP-048,covered,동등 클래스 대표값 TC로 충족
+EP-036-V2,DOOR-REQ-STU-036,equivalence-partitioning,[유효-출력] 평가 결과가 미공개/미채점인 본인 과제,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-036(후보),점수 미표시 또는 미공개/미채점 상태가 표시됨(표기 방식 UNKNOWN),유효 클래스,TC-EP-049,covered,동등 클래스 대표값 TC로 충족
+EP-037-V1,DOOR-REQ-STU-037,equivalence-partitioning,[유효-출력] 제공된 퀴즈가 1건 이상 존재하는 강좌,DOOR-S01 16~18쪽; requirements.md DOOR-REQ-STU-037(후보),학생에게 제공된 퀴즈 목록이 표시됨,유효 클래스,TC-EP-050,covered,동등 클래스 대표값 TC로 충족
+EP-037-V2,DOOR-REQ-STU-037,equivalence-partitioning,[유효-출력] 제공된 퀴즈가 없는 강좌,DOOR-S01 16~18쪽; requirements.md DOOR-REQ-STU-037(후보),빈 목록 또는 등록된 퀴즈 없음 안내 표시,유효 클래스,TC-EP-051,covered,동등 클래스 대표값 TC로 충족
+EP-038-V1,DOOR-REQ-STU-038,equivalence-partitioning,[유효-출력] 응시 예정 또는 응시 가능 기간의 퀴즈 안내,DOOR-S01 16~18쪽; requirements.md DOOR-REQ-STU-038(후보),"응시 전 공개된 퀴즈 안내 및 응시 기간이 표시됨(문항 비노출, 세부 UI UNKNOWN)",유효 클래스,TC-EP-052,covered,동등 클래스 대표값 TC로 충족
+EP-038-V2,DOOR-REQ-STU-038,equivalence-partitioning,[유효-출력] 응시 기간이 마감된 퀴즈 안내,DOOR-S01 16~18쪽; requirements.md DOOR-REQ-STU-038(후보),마감된 응시 기간 및 종료 상태 안내가 표시됨(세부 UI UNKNOWN),유효 클래스,TC-EP-053,covered,동등 클래스 대표값 TC로 충족
+EP-039-V1,DOOR-REQ-STU-039,equivalence-partitioning,[유효] 응시 가능 기간 내 미응시 퀴즈 응시 시작,DOOR-S01 16~18쪽,퀴즈 응시 화면 열림,유효 클래스,TC-EP-054,covered,동등 클래스 대표값 TC로 충족
+EP-039-I1,DOOR-REQ-STU-039,equivalence-partitioning,[무효] 응시 가능 기간 외 퀴즈 응시 시작 시도,DOOR-S01 16~18쪽,응시 진입 차단(UNKNOWN),무효 클래스,TC-EP-055,covered,동등 클래스 대표값 TC로 충족
+EP-039-I2,DOOR-REQ-STU-039,equivalence-partitioning,[무효] 이미 응시 완료된 퀴즈에 재응시 시도,DOOR-S01 16~18쪽,재응시 차단(세부 조건 UNKNOWN),무효 클래스,TC-EP-056,covered,동등 클래스 대표값 TC로 충족
+EP-040-V1,DOOR-REQ-STU-040,equivalence-partitioning,[유효] 문항 형식에 부합하는 답안 선택/입력,DOOR-S01 16~18쪽(후보),입력 답안 정상 반영·유지,유효 클래스,TC-EP-057,covered,동등 클래스 대표값 TC로 충족
+EP-040-I1,DOOR-REQ-STU-040,equivalence-partitioning,[무효] 답안 미입력/미선택 상태,DOOR-S01 16~18쪽(후보),미응답 상태 표시(세부 동작 UNKNOWN),무효 클래스,TC-EP-058,covered,동등 클래스 대표값 TC로 충족
+EP-041-V1,DOOR-REQ-STU-041,equivalence-partitioning,[유효] 제한시간·기간 내 전체 답안 작성 후 제출,DOOR-S01 16~18쪽(후보),답안 확정 및 제출 완료,유효 클래스,TC-EP-059,covered,동등 클래스 대표값 TC로 충족
+EP-041-V2,DOOR-REQ-STU-041,equivalence-partitioning,[유효-부분] 제한시간 내 일부 문항 미입력 상태에서 제출,DOOR-S01 16~18쪽(후보),미응답 안내 또는 제출 확정(정책 UNKNOWN),유효 클래스,TC-EP-060,covered,동등 클래스 대표값 TC로 충족
+EP-041-I1,DOOR-REQ-STU-041,equivalence-partitioning,[무효] 제한시간 또는 응시 기간 초과 후 제출 시도,DOOR-S01 16~18쪽(후보),자동 마감 또는 제출 거부(UNKNOWN),무효 클래스,TC-EP-061,covered,동등 클래스 대표값 TC로 충족
+EP-042-V1,DOOR-REQ-STU-042,equivalence-partitioning,[유효-출력] 응시 완료된 퀴즈,DOOR-S01 16~18쪽; requirements.md DOOR-REQ-STU-042(후보),해당 퀴즈의 본인의 상태가 응시 완료로 표시됨,유효 클래스,TC-EP-062,covered,동등 클래스 대표값 TC로 충족
+EP-042-V2,DOOR-REQ-STU-042,equivalence-partitioning,[유효-출력] 미응시 퀴즈,DOOR-S01 16~18쪽; requirements.md DOOR-REQ-STU-042(후보),해당 퀴즈의 본인의 상태가 미응시로 표시됨,유효 클래스,TC-EP-063,covered,동등 클래스 대표값 TC로 충족
+EP-044-V1,DOOR-REQ-STU-044,equivalence-partitioning,[유효-출력] 공지가 1건 이상 등록된 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-044(후보),수강 강좌의 학생용 공지 목록이 표시됨,유효 클래스,TC-EP-064,covered,동등 클래스 대표값 TC로 충족
+EP-044-V2,DOOR-REQ-STU-044,equivalence-partitioning,[유효-출력] 등록된 공지가 없는 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-044(후보),빈 목록 또는 등록된 공지 없음 안내 표시,유효 클래스,TC-EP-065,covered,동등 클래스 대표값 TC로 충족
+EP-046-V1,DOOR-REQ-STU-046,equivalence-partitioning,[유효-출력] 강의자료가 1건 이상 등록된 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-046(후보),본인 강좌의 강의자료 목록이 표시됨,유효 클래스,TC-EP-066,covered,동등 클래스 대표값 TC로 충족
+EP-046-V2,DOOR-REQ-STU-046,equivalence-partitioning,[유효-출력] 등록된 강의자료가 없는 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-046(후보),빈 목록 또는 자료 없음 안내 표시,유효 클래스,TC-EP-067,covered,동등 클래스 대표값 TC로 충족
+EP-048-V1,DOOR-REQ-STU-048,equivalence-partitioning,[유효-출력] 첨부파일이 포함된 강의자료,DOOR-S02 6쪽; DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-048(후보),공개된 강의자료의 첨부파일을 열람 또는 다운로드할 수 있음,유효 클래스,TC-EP-068,covered,동등 클래스 대표값 TC로 충족
+EP-048-V2,DOOR-REQ-STU-048,equivalence-partitioning,[유효-출력] 첨부파일이 없는 강의자료,DOOR-S02 6쪽; DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-048(후보),첨부파일 항목 미표시 또는 없음 안내(세부 UI UNKNOWN),유효 클래스,TC-EP-069,covered,동등 클래스 대표값 TC로 충족
+EP-049-V1,DOOR-REQ-STU-049,equivalence-partitioning,[유효-출력] 열람 가능한 Q&A 게시글이 존재하는 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-049(후보),학생이 볼 수 있는 질의응답 목록이 표시됨,유효 클래스,TC-EP-070,covered,동등 클래스 대표값 TC로 충족
+EP-049-V2,DOOR-REQ-STU-049,equivalence-partitioning,[유효-출력] Q&A 게시글이 없는 강좌,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-049(후보),빈 목록 또는 등록된 글 없음 안내 표시,유효 클래스,TC-EP-071,covered,동등 클래스 대표값 TC로 충족
+EP-050-V1,DOOR-REQ-STU-050,equivalence-partitioning,[유효-출력] 답변이 등록된 열람 가능 질문,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-050(후보),질문 본문과 등록된 답변이 함께 표시됨,유효 클래스,TC-EP-072,covered,동등 클래스 대표값 TC로 충족
+EP-050-V2,DOOR-REQ-STU-050,equivalence-partitioning,[유효-출력] 미답변 상태의 열람 가능 질문,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-050(후보),질문 본문이 표시되고 답변 없음 상태가 확인됨,유효 클래스,TC-EP-073,covered,동등 클래스 대표값 TC로 충족
+EP-051-V1,DOOR-REQ-STU-051,equivalence-partitioning,[유효] 유효한 제목과 유효한 본문 입력,DOOR-S03 강좌 메뉴 화면(후보),Q&A 질문 정상 등록,유효 클래스,TC-EP-074,covered,동등 클래스 대표값 TC로 충족
+EP-051-I1,DOOR-REQ-STU-051,equivalence-partitioning,[무효] 제목 누락(빈 문자열) 및 유효 본문,DOOR-S03 강좌 메뉴 화면(후보),등록 거부 및 제목 입력 안내(UNKNOWN),무효 클래스,TC-EP-075,covered,동등 클래스 대표값 TC로 충족
+EP-051-I2,DOOR-REQ-STU-051,equivalence-partitioning,[무효] 유효 제목 및 본문 누락(빈 문자열),DOOR-S03 강좌 메뉴 화면(후보),등록 거부 및 본문 입력 안내(UNKNOWN),무효 클래스,TC-EP-076,covered,동등 클래스 대표값 TC로 충족
+EP-052-V1,DOOR-REQ-STU-052,equivalence-partitioning,[유효-출력] 본인의 상담 요청 이력이 존재하는 경우,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-052(후보),본인의 상담 정보 목록이 표시됨(타인 정보 비노출),유효 클래스,TC-EP-077,covered,동등 클래스 대표값 TC로 충족
+EP-052-V2,DOOR-REQ-STU-052,equivalence-partitioning,[유효-출력] 본인의 상담 요청 이력이 없는 경우,DOOR-S03 강좌 메뉴 화면; requirements.md DOOR-REQ-STU-052(후보),빈 목록 또는 상담 내역 없음 안내 표시,유효 클래스,TC-EP-078,covered,동등 클래스 대표값 TC로 충족
+EP-053-V1,DOOR-REQ-STU-053,equivalence-partitioning,[유효] 상담 요청 필수 항목 유효 입력,DOOR-S03 강좌 메뉴 화면(후보),본인 상담 요청 등록 완료,유효 클래스,TC-EP-079,covered,동등 클래스 대표값 TC로 충족
+EP-053-I1,DOOR-REQ-STU-053,equivalence-partitioning,[무효] 상담 요청 필수 항목 누락,DOOR-S03 강좌 메뉴 화면(후보),등록 거부 및 입력 안내(UNKNOWN),무효 클래스,TC-EP-080,covered,동등 클래스 대표값 TC로 충족
+EP-054-V1,DOOR-REQ-STU-054,equivalence-partitioning,[유효-출력] 토론 활동이 개설된 강좌,DOOR-S01 19쪽; requirements.md DOOR-REQ-STU-054(후보),학생에게 제공된 토론 활동 목록이 표시됨,유효 클래스,TC-EP-081,covered,동등 클래스 대표값 TC로 충족
+EP-054-V2,DOOR-REQ-STU-054,equivalence-partitioning,[유효-출력] 토론 활동이 없는 강좌,DOOR-S01 19쪽; requirements.md DOOR-REQ-STU-054(후보),빈 목록 또는 등록된 토론 없음 안내 표시,유효 클래스,TC-EP-082,covered,동등 클래스 대표값 TC로 충족
+EP-056-V1,DOOR-REQ-STU-056,equivalence-partitioning,[유효] 참여 가능 기간 내 유효 의견 텍스트 등록,DOOR-S01 19쪽(후보),토론 의견 정상 등록,유효 클래스,TC-EP-083,covered,동등 클래스 대표값 TC로 충족
+EP-056-I1,DOOR-REQ-STU-056,equivalence-partitioning,[무효] 참여 기간 내 빈 의견 등록 시도,DOOR-S01 19쪽(후보),등록 거부 및 입력 안내(UNKNOWN),무효 클래스,TC-EP-084,covered,동등 클래스 대표값 TC로 충족
+EP-056-I2,DOOR-REQ-STU-056,equivalence-partitioning,[무효] 참여 기간 외 토론 의견 등록 시도,DOOR-S01 19쪽(후보),의견 등록 차단(UNKNOWN),무효 클래스,TC-EP-085,covered,동등 클래스 대표값 TC로 충족
+EP-057-V1,DOOR-REQ-STU-057,equivalence-partitioning,[유효-출력] 팀 프로젝트가 제공된 강좌,DOOR-S01 20쪽; requirements.md DOOR-REQ-STU-057(후보),학생에게 제공된 팀 프로젝트 목록이 표시됨,유효 클래스,TC-EP-086,covered,동등 클래스 대표값 TC로 충족
+EP-057-V2,DOOR-REQ-STU-057,equivalence-partitioning,[유효-출력] 팀 프로젝트가 없는 강좌,DOOR-S01 20쪽; requirements.md DOOR-REQ-STU-057(후보),빈 목록 또는 없음 안내 표시,유효 클래스,TC-EP-087,covered,동등 클래스 대표값 TC로 충족
+EP-059-V1,DOOR-REQ-STU-059,equivalence-partitioning,[유효] 제출 가능 기간 내 본인 팀 유효 결과물 제출,DOOR-S01 20쪽(후보),팀 프로젝트 결과물 제출 완료,유효 클래스,TC-EP-088,covered,동등 클래스 대표값 TC로 충족
+EP-059-I1,DOOR-REQ-STU-059,equivalence-partitioning,[무효] 제출 기간 내 결과물 누락 제출 시도,DOOR-S01 20쪽(후보),제출 거부 및 입력 안내(UNKNOWN),무효 클래스,TC-EP-089,covered,동등 클래스 대표값 TC로 충족
+EP-059-I2,DOOR-REQ-STU-059,equivalence-partitioning,[무효] 제출 기간 외 팀 프로젝트 결과물 제출 시도,DOOR-S01 20쪽(후보),제출 차단(UNKNOWN),무효 클래스,TC-EP-090,covered,동등 클래스 대표값 TC로 충족
+EP-061-V1,DOOR-REQ-STU-061,equivalence-partitioning,[유효-출력] 등록된 비교과 과정이 1건 이상 존재하는 경우,DOOR-S03 3단계; requirements.md DOOR-REQ-STU-061,자신에게 등록된 비교과 과정 목록이 표시됨,유효 클래스,TC-EP-091,covered,동등 클래스 대표값 TC로 충족
+EP-061-V2,DOOR-REQ-STU-061,equivalence-partitioning,[유효-출력] 등록된 비교과 과정이 없는 경우,DOOR-S03 3단계; requirements.md DOOR-REQ-STU-061,빈 목록 또는 등록된 비교과 과정 없음 안내 표시,유효 클래스,TC-EP-092,covered,동등 클래스 대표값 TC로 충족

@@ -8,3 +8,4 @@
 
 | 실험 ID | 대상 | 기법 | 모델 | 상태 | 결과 링크 | 검증 링크 |
 | --- | --- | --- | --- | --- | --- | --- |
+| door-state-transition-gemini-r01 | DOOR (학생) | 상태 전이 | Gemini Helium (High) | 완료 | [결과 보고서](../../results/frontier/door/state-transition/door-state-transition-gemini-r01/report.md) | 미검증 (R1 예정) |

@@ -8,3 +8,4 @@
 
 | 실험 ID | 대상 | 기법 | 모델 | 상태 | 결과 링크 | 검증 링크 |
 | --- | --- | --- | --- | --- | --- | --- |
+| `door-cause-effect-graphing-gemini-r01` | DOOR (학생) | 원인-결과 그래프 | Gemini Helium (High) | 완료 | [결과](../../results/frontier/door/cause-effect-graphing/door-cause-effect-graphing-gemini-r01/report.md) | 대기 |

@@ -1,0 +1,35 @@
+# 실행 환경 및 메타 정보 (`run-info.md`)
+
+- **실험 ID**: `door-cause-effect-graphing-gemini-r01`
+- **연구원 ID**: R3
+- **담당 기법**: 원인-결과 그래프 (`cause-effect-graphing`, 연구실 작성 지침)
+- **대상 시스템**: 동의대학교 DOOR 웹 시스템 (`https://door.deu.ac.kr/`), 학생 역할(연구원 본인 계정)
+- **모델 ID·버전·모드**: Gemini Helium (High)
+- **추론 위치**: 클라우드
+- **AI 에이전트**: Antigravity CLI `1.6.6`
+- **Playwright Test**: `1.66.1` (`~/playwright-door-r3/package.json` 확인 기준, 실험 중 버전 변경 없음)
+- **브라우저**: Playwright `1.66.1` 번들 Chromium (`headless: false`)
+- **언어/런타임**: TypeScript / Node.js `v24.21.0` / npm `11.19.0`
+- **OS**: Windows
+- **명세 및 프롬프트 커밋**: `a49792f` (`docs/requirements.md` 65개 세부 요구사항 후보, `docs/door-sources.md`, `prompts/common.md`, `prompts/cause-effect-graphing.md`)
+- **실행 설정**: `--workers=1`, `retries: 0`, `screenshot: 'off'`, `video: 'off'`, `trace: 'off'`
+- **실행 날짜·기간**: `2026-12-31 01:45 ~ 02:13 (KST)` (총 경과 약 **28분**, 시간 한도 60분 이내 완료)
+- **단계별 소요 시간 (연구원 실측 기준)**:
+  - 실험 시작 (프롬프트 입력): `01:45`
+  - 설계·스크립트 작성 완료 / 실행 승인 요청: `01:51` (약 6분)
+  - 실행·중단·수정·재실행 구간: `01:51 ~ 02:07` (약 16분; 2차 Playwright 실제 러너 소요 시간 **25.6초**, Phase 2 **21.5초**)
+  - 최종 보고서·CSV 마무리: `02:07 ~ 02:13` (약 6분)
+- **실행 시도 이력**:
+  - 예비 중단(`01:53`): `readline` Enter 입력 미전달로 중단 (Phase 1만 `ceg-observations-archive-2026-12-30T16-59-44-839Z.json`에 보존)
+  - 1차 전체 실행(`01:59 ~ 02:01`, `attempt_no=1`): 로그인 완료 자동 감지 적용; 메인 팝업으로 `TimeoutError` 3건·`blocked` 20건 (`ceg-observations.json`, `playwright-report.json` 보존)
+  - 2차 실행(`02:06 ~ 02:07`, `attempt_no=2`): 안전 팝업 닫기(`closed=2` × 3회) 및 `classroomListEntered` 가드 적용; `completed` 9건(`PASS` 4, `UNKNOWN` 5), `automation_error` 0건, `blocked` 18건, `not_run` 5건 (`ceg-observations-attempt2.json`, `playwright-report-attempt2.json` 보존)
+- **사람 개입 내역**:
+  - `01:53`: Playwright `stdin` 먹통으로 `Ctrl+C` 중단 및 AI 수정 요청 (1회, 소요 시간 실측 미기재)
+  - `01:59`: 브라우저 직접 수동 로그인 (1회, 약 15초)
+  - `02:03`: 로그인 직후 팝업 차단 문제 AI 수정 요청 (1회, 소요 시간 실측 미기재)
+  - `02:06`: 브라우저 직접 수동 로그인 (1회, 약 15초)
+- **실제 환경 차이 및 안전 통제**:
+  - 샌드박스 내 `run_command`의 `G:\`·`node_modules`·네트워크 차단으로 파일 작업은 파일 도구로, 실제 Playwright 실행은 연구원 로컬 PowerShell에서 직접 수행함.
+  - 학번·비밀번호·쿠키·세션·`storageState`·URL 쿼리·강좌명·개인정보는 수집·출력·공개하지 않음.
+  - 과제·퀴즈·게시물·상담·토론·팀 프로젝트·영상 재생·로그아웃·열람(`영향 확인`) 동작 미실행.
+- **종료 이유**: 연구원 요청에 따라 추가 개입 없이 2차 실행 결과까지 반영하여 종료.
